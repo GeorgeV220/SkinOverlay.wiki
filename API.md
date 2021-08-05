@@ -1,8 +1,8 @@
 # API
-The class to use VoteRewards methods is UserVoteData
+The class to use VoteRewards user methods is UserVoteData
 
 ## Disclaimer:
-These methods can be changed at any time without notice. You can view the [UserVoteData](https://git.georgev22.com/GeorgeV22/VoteRewards/src/branch/master/src/main/java/com/georgev22/voterewards/playerdata/UserVoteData.java) file for any changes or return to this page
+These methods can be changed at any time without notice. You can view the [UserVoteData](https://github.com/GeorgeV220/VoteRewards/blob/master/src/main/java/com/georgev22/voterewards/utilities/player/UserVoteData.java) file for any changes or return to this page
 
 ## Usage:
 
