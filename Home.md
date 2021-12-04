@@ -28,7 +28,6 @@ Do you think we're missing something? Suggest a new feature [here](https://githu
  - **[MVdWPlaceholderAPI](https://www.spigotmc.org/resources/mvdwplaceholderapi.11182/)**
  - **[AuthMeReloaded](https://www.spigotmc.org/resources/authmereloaded.6269/)**
  - **[WorldEdit](https://dev.bukkit.org/projects/worldedit) or [FastAsyncWorldEdit](https://www.spigotmc.org/resources/fast-async-worldedit.13932/)**
- - **[PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/)**
 
 ## Donate
 If you like this plugin, please consider giving me a donation to help keep the project alive. </p>
