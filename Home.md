@@ -14,7 +14,7 @@ Welcome to the VoteRewards Wiki!
 <p> </p>
 
 ## Suggestions
-Do you think we're missing something? Suggest a new feature [here](https://github.com/GeorgeV22-ArtlieX/VoteRewards/issues).
+Do you think we're missing something? Suggest a new feature [here](https://github.com/GeorgeV220/VoteRewards/issues).
 
 ## Reporting Bugs
  - Found a bug? Report it to us.
