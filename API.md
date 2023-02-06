@@ -1,19 +1,23 @@
 # API
-The class to use VoteRewards user methods is UserVoteData
+The class to use SkinOverlay user methods is UserData and Utilities
 
 ## Disclaimer:
-These methods can be changed at any time without notice. You can view the [UserVoteData](https://github.com/GeorgeV220/VoteRewards/blob/master/src/main/java/com/georgev22/voterewards/utilities/player/UserVoteData.java) file for any changes or return to this page
+These methods can be changed at any time without notice. You can view the [UserData](https://github.com/GeorgeV220/SkinOverlay/blob/master/core/src/main/java/com/georgev22/skinoverlay/utilities/player/UserData.java) file for any changes or return to this page
 
 ## Usage:
 
-### Initialize UserVoteData
+### Initialize UserData
 
 ```java
 //example
 @EventHandler
 public void onPlayerJoin(PlayerJoinEvent event) {
-    //Initialize the UserVoteData
-    UserVoteData data = UserVoteData.getUser(event.getPlayer().getUniqueID());
+    //Initialize the UserData with PlayerObject
+	PlayerObject playerObject = new PlayerObjectBukkit(event.getPlayer());
+    UserData data = UserData.getUser(playerObject);
+	
+	//Initialize the UserData with UUID
+	UserData userData = UserData.getUser(event.getPlayer().getUniqueID);
 }
 ```
 
@@ -23,20 +27,25 @@ public void onPlayerJoin(PlayerJoinEvent event) {
 //example
 @EventHandler
 public void onPlayerJoin(PlayerJoinEvent event) {
-    //Initialize the UserVoteData
-    UserVoteData data = UserVoteData.getUser(event.getPlayer().getUniqueID());
+    //Initialize the UserData with PlayerObject
+	PlayerObject playerObject = new PlayerObjectBukkit(event.getPlayer());
+    UserData data = UserData.getUser(playerObject);
+	
+	//Initialize the UserData with UUID
+	UserData userData = UserData.getUser(event.getPlayer().getUniqueID);
+	
+	//Set the default skin property
+	//This is the skin cache in order to not send requests for the default skin to the mojang servers.
+	userData.setDefaultSkinProperty(Property);
+	
+	//Set the skin property
+	//The new skin property for the player
+	userData.setProperty(Property);
+	
+	//Set the skin name
+	//Set the name of the current skin (eg default or alley)
+	userData.setSkinName(String);
     
-    //Set player votes
-    data.setVotes(1312);
-    
-    //Set player VoteParty crates (/vp claim)
-    data.setVoteParty(1831);
-    
-    //Set last vote time in millis (eg: System.getCurrentTimeMillis();)
-    data.setLastVote(1600272514216);
-    
-    //Set daily votes
-    data.setDailyVotes(10);
 }
 ```
 
@@ -45,20 +54,23 @@ public void onPlayerJoin(PlayerJoinEvent event) {
 //example
 @EventHandler
 public void onPlayerJoin(PlayerJoinEvent event) {
-    //Initialize the UserVoteData
-    UserVoteData data = UserVoteData.getUser(event.getPlayer().getUniqueID());
-    
-    //Get player votes
-    int votes = data.getVotes();
-    
-    //Get player VoteParty crates
-    int crates = data.getVoteParty();
-    
-    //Get last vote in millis
-    long time = data.getLastVote();
-    
-    //Get daily votes
-    int daily = data.getDailyVotes();
+    //Initialize the UserData with PlayerObject
+	PlayerObject playerObject = new PlayerObjectBukkit(event.getPlayer());
+    UserData data = UserData.getUser(playerObject);
+	
+	//Initialize the UserData with UUID
+	UserData userData = UserData.getUser(event.getPlayer().getUniqueID);
+	
+    //Get the default skin property
+	Property property = userData.getDefaultSkinProperty();
+	
+	//Set skin property
+	//The new skin property for the player
+	Property property = userData.getProperty();
+	
+	//Set skin name
+	//Set the name of the current skin (eg default or alley)
+	String skinName = userData.getSkinName();
 }
 
 ```
@@ -68,8 +80,12 @@ public void onPlayerJoin(PlayerJoinEvent event) {
 //example
 @EventHandler
 public void onPlayerJoin(PlayerJoinEvent event) {
-    //Initialize the UserVoteData
-    UserVoteData data = UserVoteData.getUser(event.getPlayer().getUniqueID());
+    //Initialize the UserData with PlayerObject
+	PlayerObject playerObject = new PlayerObjectBukkit(event.getPlayer());
+    UserData data = UserData.getUser(playerObject);
+	
+	//Initialize the UserData with UUID
+	UserData userData = UserData.getUser(event.getPlayer().getUniqueID);
     
     //Setup user. this method is called by default everytime the user joins
     data.setupUser();
@@ -83,4 +99,13 @@ public void onPlayerJoin(PlayerJoinEvent event) {
 }
 ```
 
+### Update player skin.
+```java
+import com.georgev22.skinoverlay.utilities.Utilities;
+
+//example
+public void updateSkin(PlayerObject playerObject) {
+    Utilities.updateSkin(playerObject, true /* if you want other to see the change */, false /* true if it is a skin reset */)
+}
+```
 
